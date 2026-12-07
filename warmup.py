@@ -14,20 +14,22 @@ class BankAccount:
     """A simple bank account class."""
 
     def __init__(self, owner: str, balance: float = 0.0):
-        # TODO (Commit 3): Store owner and initial balance
-        pass
+        self.owner = owner
+        self.balance = balance
 
     def deposit(self, amount: float) -> bool:
         """Add amount to balance if amount > 0 and return True; otherwise return False."""
-        # TODO (Commit 3): Implement deposit
-        pass
+        if amount > 0:
+            self.balance = self.balance + amount
+            return True
+        return False
 
     def withdraw(self, amount: float) -> bool:
         """Subtract amount from balance if 0 < amount <= balance and return True; otherwise return False."""
-        # TODO (Commit 3): Implement withdraw
-        pass
+        if 0 < amount <= self.balance:
+            self.balance = self.balance - amount
+            return True
+        return False
 
     def get_balance(self) -> float:
-        """Return the current balance."""
-        # TODO (Commit 3): Return balance
-        pass
+        return self.balance
